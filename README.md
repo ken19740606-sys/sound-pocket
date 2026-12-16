@@ -117,9 +117,12 @@
 
         /* アプリシェル */
         #app-shell {
+            position: fixed;
+            inset: 0;
             width: 100%;
             max-width: 430px;
             height: 100%;
+            max-height: 100dvh;
             margin: 0 auto;
             background: var(--surface-950);
             border-left: 1px solid var(--slate-900);
@@ -127,7 +130,6 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            position: relative;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
         }
 
@@ -241,21 +243,31 @@
             gap: 4px;
         }
 
-        /* メインスクロール領域 */
+        /* メインスクロール領域（曲数が増えても確実にスクロール可能にする） */
         .main-scroll {
-            flex: 1;
+            flex: 1 1 0%;
+            min-height: 0;
+            height: 0;
             overflow-y: auto;
             overflow-x: hidden;
             position: relative;
-            padding-bottom: calc(140px + var(--safe-bottom));
+            padding-bottom: calc(165px + var(--safe-bottom));
             -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
         }
 
         .main-scroll::-webkit-scrollbar {
-            display: none;
+            width: 4px;
         }
-        .main-scroll {
-            scrollbar-width: none;
+        .main-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .main-scroll::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.35);
+            border-radius: 999px;
         }
 
         /* 検索バー */
@@ -600,6 +612,146 @@
         .btn-row-action.danger:hover {
             background: rgba(244, 63, 94, 0.14);
             color: var(--rose-400);
+        }
+
+        /* 表示モード切替（アルバム別 / 全曲） */
+        .view-mode-bar {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--slate-900);
+            border: 1px solid var(--slate-800);
+            border-radius: 12px;
+            padding: 3px;
+            margin-bottom: 10px;
+        }
+
+        .view-mode-btn {
+            flex: 1;
+            padding: 7px 10px;
+            border-radius: 9px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--slate-400);
+            gap: 5px;
+        }
+
+        .view-mode-btn.active {
+            background: var(--slate-800);
+            color: var(--brand-400);
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+
+        /* アルバムまとめ行（代表1曲表示 → クリックで全曲展開） */
+        .album-group {
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(30, 41, 59, 0.85);
+            overflow: hidden;
+            transition: border-color 0.15s ease;
+        }
+
+        .album-group.expanded {
+            border-color: rgba(56, 189, 248, 0.35);
+            background: rgba(15, 23, 42, 0.92);
+        }
+
+        .album-group.has-playing {
+            border-color: rgba(14, 165, 233, 0.45);
+        }
+
+        .album-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .album-header-row:hover {
+            background: rgba(30, 41, 59, 0.45);
+        }
+
+        .album-thumb-wrap {
+            position: relative;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--slate-800);
+            flex-shrink: 0;
+        }
+
+        .album-thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .album-count-pill {
+            position: absolute;
+            right: 3px;
+            bottom: 3px;
+            padding: 1px 5px;
+            border-radius: 6px;
+            background: rgba(2, 6, 23, 0.82);
+            color: var(--brand-400);
+            font-size: 9.5px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .album-chevron {
+            color: var(--slate-400);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, color 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .album-group.expanded .album-chevron {
+            transform: rotate(180deg);
+            color: var(--brand-400);
+        }
+
+        .album-tracks {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 4px 8px 8px 14px;
+            border-top: 1px solid rgba(30, 41, 59, 0.9);
+            background: rgba(2, 6, 23, 0.35);
+        }
+
+        .album-tracks .song-item {
+            padding: 6px 6px 6px 8px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.55);
+        }
+
+        .track-num {
+            width: 20px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--slate-500);
+            flex-shrink: 0;
+        }
+
+        .song-item.active .track-num {
+            color: var(--brand-400);
+        }
+
+        .album-section-divider {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--slate-800);
         }
 
         /* プレイリストグリッド */
@@ -1515,7 +1667,7 @@
                     <div class="toolbar-actions">
                         <select id="sort-select" class="sort-select" aria-label="並び替え">
                             <option value="addedDesc">追加順</option>
-                            <option value="titleAsc">曲名順</option>
+                            <option value="titleAsc">名前順</option>
                             <option value="artistAsc">歌手順</option>
                         </select>
                         <button id="btn-shuffle-all" class="btn-chip" type="button">
@@ -1523,6 +1675,18 @@
                             <span>シャッフル</span>
                         </button>
                     </div>
+                </div>
+
+                <!-- 表示切替（アルバムまとめ / 全曲表示） -->
+                <div id="library-mode-bar" class="view-mode-bar hidden">
+                    <button id="btn-mode-albums" class="view-mode-btn active" type="button" data-lib-mode="albums">
+                        <span data-ico="layers" data-size="14"></span>
+                        <span>アルバム別</span>
+                    </button>
+                    <button id="btn-mode-all" class="view-mode-btn" type="button" data-lib-mode="all">
+                        <span data-ico="music" data-size="14"></span>
+                        <span>全曲一覧</span>
+                    </button>
                 </div>
 
                 <!-- 空状態 -->
@@ -1559,6 +1723,17 @@
                         </button>
                     </div>
                     <div id="playlist-grid" class="playlist-grid"></div>
+
+                    <!-- アルバム自動プレイリスト（代表1曲表示 → クリックで全曲表示） -->
+                    <div id="album-playlists-section" class="album-section-divider hidden">
+                        <div class="section-toolbar">
+                            <div class="section-title-group">
+                                <h2 class="section-heading">アルバムプレイリスト</h2>
+                                <span id="album-playlist-count-badge" class="count-badge">0件</span>
+                            </div>
+                        </div>
+                        <div id="album-playlist-list" class="song-list"></div>
+                    </div>
                 </div>
 
                 <div id="playlist-detail" class="hidden">
@@ -2028,6 +2203,7 @@
             'hard-drive': '<line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/>',
             'chevron-right': '<polyline points="9 18 15 12 9 6"/>',
             'chevron-down': '<polyline points="6 9 12 15 18 9"/>',
+            'layers': '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
             'volume-1': '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>',
             'volume-2': '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
             'volume-x': '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>',
@@ -2257,6 +2433,9 @@
             repeatMode: 'none', // 'none' | 'all' | 'one'
             activeTab: 'library',
             activePlaylistId: null,
+            libraryMode: 'albums', // 'albums' | 'all'
+            expandedAlbums: new Set(),
+            expandedPlAlbums: new Set(),
             searchQuery: '',
             sortBy: 'addedDesc',
             currentObjectUrl: null,
@@ -2368,7 +2547,7 @@
         }
 
         function parseID3v2(buffer) {
-            const result = { title: '', artist: '', album: '', pictureBlob: null };
+            const result = { title: '', artist: '', album: '', trackNumber: 0, pictureBlob: null };
             if (buffer.byteLength < 10) return result;
             const view = new DataView(buffer);
             if (view.getUint8(0) !== 0x49 || view.getUint8(1) !== 0x44 || view.getUint8(2) !== 0x33) {
@@ -2418,6 +2597,10 @@
                     result.artist = decodeTextBytes(frameData.subarray(1), frameData[0]);
                 } else if (frameId === 'TALB' || frameId === 'TAL') {
                     result.album = decodeTextBytes(frameData.subarray(1), frameData[0]);
+                } else if (frameId === 'TRCK' || frameId === 'TRK') {
+                    const trkStr = decodeTextBytes(frameData.subarray(1), frameData[0]);
+                    const trkNum = parseInt(trkStr.split('/')[0], 10);
+                    if (!isNaN(trkNum) && trkNum > 0) result.trackNumber = trkNum;
                 } else if ((frameId === 'APIC' || frameId === 'PIC') && !result.pictureBlob) {
                     try {
                         const enc = frameData[0];
@@ -2456,7 +2639,7 @@
         }
 
         function parseMP4Tags(buffer) {
-            const result = { title: '', artist: '', album: '', pictureBlob: null };
+            const result = { title: '', artist: '', album: '', trackNumber: 0, pictureBlob: null };
             const view = new DataView(buffer);
             const bytes = new Uint8Array(buffer);
             const len = buffer.byteLength;
@@ -2495,7 +2678,7 @@
                         if (contentStart + 4 < contentEnd) {
                             scan(contentStart + 4, contentEnd, depth + 1);
                         }
-                    } else if (name === '\u00a9nam' || name === '\u00a9ART' || name === '\u00a9alb' || name === 'covr') {
+                    } else if (name === '\u00a9nam' || name === '\u00a9ART' || name === '\u00a9alb' || name === 'trkn' || name === 'covr') {
                         // Inside ilst item -> find 'data' atom
                         let p = contentStart;
                         while (p + 8 <= contentEnd) {
@@ -2511,6 +2694,8 @@
                                     result.artist = new TextDecoder('utf-8').decode(payload).trim();
                                 } else if (name === '\u00a9alb' && !result.album) {
                                     result.album = new TextDecoder('utf-8').decode(payload).trim();
+                                } else if (name === 'trkn' && !result.trackNumber && payload.length >= 4) {
+                                    result.trackNumber = (payload[2] << 8) | payload[3];
                                 } else if (name === 'covr' && !result.pictureBlob) {
                                     const mime = dataType === 14 ? 'image/png' : 'image/jpeg';
                                     result.pictureBlob = new Blob([payload], { type: mime });
@@ -2591,6 +2776,7 @@
                 title: parsed.title || '',
                 artist: parsed.artist || '',
                 album: parsed.album || '',
+                trackNumber: parsed.trackNumber || 0,
                 cover
             };
         }
@@ -2679,13 +2865,22 @@
                     ]);
 
                     const fallbackTitle = file.name.replace(/\.[^/.]+$/, '');
+                    // フォルダ一括取り込み時、タグにアルバム名がなければ親フォルダ名をアルバム名として使う
+                    let folderAlbum = '';
+                    if (file.webkitRelativePath) {
+                        const relParts = file.webkitRelativePath.split('/').filter(Boolean);
+                        if (relParts.length >= 2) {
+                            folderAlbum = relParts[relParts.length - 2];
+                        }
+                    }
                     const songId = `song_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
 
                     const metaRecord = {
                         id: songId,
                         title: tags.title || fallbackTitle,
                         artist: tags.artist || '不明なアーティスト',
-                        album: tags.album || 'オフラインライブラリ',
+                        album: tags.album || folderAlbum || 'オフラインライブラリ',
+                        trackNumber: tags.trackNumber || 0,
                         cover: tags.cover || null,
                         duration,
                         format: (ext || 'AUDIO').toUpperCase(),
@@ -3091,6 +3286,12 @@
                 row.classList.toggle('active', isCurrent);
                 row.classList.toggle('playing', isCurrent && state.isPlaying);
             });
+            document.querySelectorAll('.album-group[data-album-key]').forEach(groupEl => {
+                const key = groupEl.getAttribute('data-album-key');
+                const currentSong = state.songs.find(s => s.id === state.currentSongId);
+                const currentAlbum = currentSong ? ((currentSong.album && currentSong.album.trim()) || 'オフラインライブラリ') : null;
+                groupEl.classList.toggle('has-playing', Boolean(currentAlbum && currentAlbum === key));
+            });
         }
 
         function getFilteredSortedSongs(sourceSongs = state.songs) {
@@ -3113,7 +3314,7 @@
             return list;
         }
 
-        function buildSongRowHtml(song, mode = 'library') {
+        function buildSongRowHtml(song, mode = 'library', trackIndex = null, albumKey = null) {
             const isCurrent = song.id === state.currentSongId;
             const activeCls = isCurrent ? (state.isPlaying ? ' active playing' : ' active') : '';
             const cover = song.cover || DEFAULT_COVER;
@@ -3122,9 +3323,13 @@
                 : `<button class="btn-row-action" type="button" data-action="add-to-pl" data-id="${escapeAttr(song.id)}" title="プレイリストに追加" aria-label="プレイリストに追加">${svgIcon('list-plus', 16)}</button>
                    <button class="btn-row-action danger" type="button" data-action="delete-song" data-id="${escapeAttr(song.id)}" title="曲を削除" aria-label="曲を削除">${svgIcon('trash-2', 16)}</button>`;
 
+            const albumAttr = albumKey !== null ? ` data-album-key="${escapeAttr(albumKey)}"` : '';
+            const trackNumHtml = trackIndex !== null ? `<span class="track-num tabular-nums">${trackIndex}</span>` : '';
+
             return `
                 <div class="song-item${activeCls}" data-song-id="${escapeAttr(song.id)}">
-                    <div class="song-main-tap" data-action="play" data-id="${escapeAttr(song.id)}">
+                    <div class="song-main-tap" data-action="play" data-id="${escapeAttr(song.id)}"${albumAttr}>
+                        ${trackNumHtml}
                         <div class="song-thumb">
                             <img src="${cover}" alt="" loading="lazy">
                             <div class="eq-overlay">
@@ -3147,27 +3352,132 @@
             `;
         }
 
+        function groupSongsByAlbum(songs) {
+            const map = new Map();
+            for (const s of songs) {
+                const key = (s.album && s.album.trim()) ? s.album.trim() : 'オフラインライブラリ';
+                if (!map.has(key)) {
+                    map.set(key, {
+                        key,
+                        name: key,
+                        songs: [],
+                        latestAdded: 0,
+                        cover: null,
+                        artists: new Set()
+                    });
+                }
+                const g = map.get(key);
+                g.songs.push(s);
+                if ((s.addedAt || 0) > g.latestAdded) g.latestAdded = s.addedAt || 0;
+                if (!g.cover && s.cover) g.cover = s.cover;
+                if (s.artist) g.artists.add(s.artist);
+            }
+
+            const groups = Array.from(map.values()).map(g => {
+                // アルバム内はトラック番号順 → 曲名順
+                g.songs.sort((a, b) => {
+                    const ta = a.trackNumber || 999999;
+                    const tb = b.trackNumber || 999999;
+                    if (ta !== tb) return ta - tb;
+                    return (a.title || '').localeCompare(b.title || '', 'ja');
+                });
+                const artistList = Array.from(g.artists);
+                g.artistLabel = artistList.length === 1 ? artistList[0] : (artistList.length > 1 ? `${artistList[0]} ほか` : '不明なアーティスト');
+                return g;
+            });
+
+            if (state.sortBy === 'titleAsc') {
+                groups.sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+            } else if (state.sortBy === 'artistAsc') {
+                groups.sort((a, b) => a.artistLabel.localeCompare(b.artistLabel, 'ja'));
+            } else {
+                groups.sort((a, b) => b.latestAdded - a.latestAdded);
+            }
+            return groups;
+        }
+
+        function buildAlbumGroupHtml(group, isExpanded, forceCollapseSingle = false) {
+            if (!forceCollapseSingle && group.songs.length === 1) {
+                return buildSongRowHtml(group.songs[0], 'library');
+            }
+
+            const firstSong = group.songs[0];
+            const cover = group.cover || firstSong.cover || DEFAULT_COVER;
+            const hasPlaying = group.songs.some(s => s.id === state.currentSongId);
+            const otherCount = group.songs.length - 1;
+            const previewTrackText = otherCount > 0
+                ? `${firstSong.title} ほか${otherCount}曲`
+                : firstSong.title;
+
+            const tracksHtml = isExpanded
+                ? `<div class="album-tracks">
+                        ${group.songs.map((song, idx) => buildSongRowHtml(song, 'library', song.trackNumber || (idx + 1), group.key)).join('')}
+                   </div>`
+                : '';
+
+            return `
+                <div class="album-group${isExpanded ? ' expanded' : ''}${hasPlaying ? ' has-playing' : ''}" data-album-key="${escapeAttr(group.key)}">
+                    <div class="album-header-row" data-action="toggle-album" data-album-key="${escapeAttr(group.key)}">
+                        <div class="song-main-tap" style="pointer-events:none;">
+                            <div class="album-thumb-wrap">
+                                <img src="${cover}" alt="" loading="lazy">
+                                <span class="album-count-pill">${group.songs.length}曲</span>
+                            </div>
+                            <div class="song-meta">
+                                <div class="song-title line-clamp-2">${escapeHtml(group.name)}</div>
+                                <div class="song-sub">
+                                    <span class="truncate">${escapeHtml(group.artistLabel)}</span>
+                                    <span style="color:var(--slate-600);flex-shrink:0;">•</span>
+                                    <span class="truncate" style="color:var(--slate-500);">${escapeHtml(previewTrackText)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="song-actions">
+                            <button class="btn-row-action" type="button" data-action="play-album" data-album-key="${escapeAttr(group.key)}" title="このアルバムを再生" aria-label="このアルバムを再生" style="color:var(--brand-400);">${svgIcon('play-fill', 15)}</button>
+                            <span class="album-chevron" aria-hidden="true">${svgIcon('chevron-down', 17)}</span>
+                        </div>
+                    </div>
+                    ${tracksHtml}
+                </div>
+            `;
+        }
+
         function renderSongList() {
             const container = document.getElementById('song-list');
             const emptyState = document.getElementById('empty-library');
             const countBadge = document.getElementById('song-count-badge');
+            const modeBar = document.getElementById('library-mode-bar');
 
             const filtered = getFilteredSortedSongs();
             countBadge.textContent = `${filtered.length}曲`;
 
             if (state.songs.length === 0) {
                 emptyState.classList.remove('hidden');
+                modeBar.classList.add('hidden');
                 container.innerHTML = '';
                 return;
             }
             emptyState.classList.add('hidden');
+            modeBar.classList.remove('hidden');
+
+            document.getElementById('btn-mode-albums').classList.toggle('active', state.libraryMode === 'albums');
+            document.getElementById('btn-mode-all').classList.toggle('active', state.libraryMode === 'all');
 
             if (filtered.length === 0) {
                 container.innerHTML = `<div style="text-align:center;padding:40px 12px;font-size:12px;color:var(--slate-500);">「${escapeHtml(state.searchQuery)}」に一致する曲はありません</div>`;
                 return;
             }
 
-            container.innerHTML = filtered.map(song => buildSongRowHtml(song, 'library')).join('');
+            if (state.libraryMode === 'albums') {
+                const groups = groupSongsByAlbum(filtered);
+                const searching = state.searchQuery.trim().length > 0;
+                container.innerHTML = groups.map(g => {
+                    const isExpanded = searching || state.expandedAlbums.has(g.key);
+                    return buildAlbumGroupHtml(g, isExpanded, false);
+                }).join('');
+            } else {
+                container.innerHTML = filtered.map(song => buildSongRowHtml(song, 'library')).join('');
+            }
         }
 
         /* ==========================================
@@ -3177,11 +3487,12 @@
             const grid = document.getElementById('playlist-grid');
             if (state.playlists.length === 0) {
                 grid.innerHTML = `
-                    <div style="grid-column:1 / -1;text-align:center;padding:36px 16px;background:rgba(15,23,42,0.55);border:1px solid var(--slate-800);border-radius:18px;">
-                        <p style="margin:0 0 12px;font-size:12px;color:var(--slate-400);">まだプレイリストがありません</p>
+                    <div style="grid-column:1 / -1;text-align:center;padding:24px 16px;background:rgba(15,23,42,0.55);border:1px solid var(--slate-800);border-radius:18px;">
+                        <p style="margin:0 0 12px;font-size:12px;color:var(--slate-400);">まだマイプレイリストがありません</p>
                         <button class="btn-primary-sm" type="button" data-action="open-create-pl">最初のプレイリストを作成</button>
                     </div>
                 `;
+                renderAlbumPlaylistsSection();
                 return;
             }
 
@@ -3199,6 +3510,28 @@
                         <div class="playlist-count">${validSongIds.length} 曲</div>
                     </div>
                 `;
+            }).join('');
+
+            renderAlbumPlaylistsSection();
+        }
+
+        function renderAlbumPlaylistsSection() {
+            const section = document.getElementById('album-playlists-section');
+            const listEl = document.getElementById('album-playlist-list');
+            const badge = document.getElementById('album-playlist-count-badge');
+
+            if (state.songs.length === 0) {
+                section.classList.add('hidden');
+                listEl.innerHTML = '';
+                return;
+            }
+
+            const groups = groupSongsByAlbum(state.songs);
+            section.classList.remove('hidden');
+            badge.textContent = `${groups.length}件`;
+            listEl.innerHTML = groups.map(g => {
+                const isExpanded = state.expandedPlAlbums.has(g.key);
+                return buildAlbumGroupHtml(g, isExpanded, true);
             }).join('');
         }
 
@@ -3573,10 +3906,21 @@
             document.getElementById('btn-open-clear-all').addEventListener('click', () => openModal('modal-confirm-clear'));
             document.getElementById('btn-shuffle-all').addEventListener('click', () => playAllSongs(true));
 
-            // 並び替え
+            // 並び替え & 表示切替（アルバム別 / 全曲）
             document.getElementById('sort-select').addEventListener('change', (e) => {
                 state.sortBy = e.target.value;
                 renderSongList();
+                renderAlbumPlaylistsSection();
+            });
+
+            document.getElementById('library-mode-bar').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-lib-mode]');
+                if (!btn) return;
+                const mode = btn.getAttribute('data-lib-mode');
+                if (state.libraryMode !== mode) {
+                    state.libraryMode = mode;
+                    renderSongList();
+                }
             });
 
             // 検索
@@ -3655,20 +3999,53 @@
                 }
             });
 
-            // ライブラリ曲リスト（イベント委譲）
-            document.getElementById('song-list').addEventListener('click', (e) => {
+            // アルバム・曲リストの共通クリックハンドラ
+            function handleAlbumOrSongListClick(e, expandedSet, rerenderFn, useFilteredSongs) {
                 const actionEl = e.target.closest('[data-action]');
                 if (!actionEl) return;
                 const action = actionEl.getAttribute('data-action');
                 const songId = actionEl.getAttribute('data-id');
-                if (action === 'play') {
-                    const queueIds = getFilteredSortedSongs().map(s => s.id);
-                    playSongById(songId, queueIds);
-                } else if (action === 'add-to-pl') {
+                const albumKey = actionEl.getAttribute('data-album-key');
+
+                if (action === 'toggle-album' && albumKey !== null) {
+                    if (expandedSet.has(albumKey)) {
+                        expandedSet.delete(albumKey);
+                    } else {
+                        expandedSet.add(albumKey);
+                    }
+                    rerenderFn();
+                } else if (action === 'play-album' && albumKey !== null) {
+                    const source = useFilteredSongs ? getFilteredSortedSongs() : state.songs;
+                    const group = groupSongsByAlbum(source).find(g => g.key === albumKey);
+                    if (group && group.songs.length > 0) {
+                        const queueIds = group.songs.map(s => s.id);
+                        playSongById(queueIds[0], queueIds);
+                    }
+                } else if (action === 'play' && songId) {
+                    if (albumKey !== null) {
+                        const source = useFilteredSongs ? getFilteredSortedSongs() : state.songs;
+                        const group = groupSongsByAlbum(source).find(g => g.key === albumKey);
+                        const queueIds = group ? group.songs.map(s => s.id) : getFilteredSortedSongs().map(s => s.id);
+                        playSongById(songId, queueIds);
+                    } else {
+                        const queueIds = getFilteredSortedSongs().map(s => s.id);
+                        playSongById(songId, queueIds);
+                    }
+                } else if (action === 'add-to-pl' && songId) {
                     openAddToPlaylistModal(songId);
-                } else if (action === 'delete-song') {
+                } else if (action === 'delete-song' && songId) {
                     requestDeleteSong(songId);
                 }
+            }
+
+            // ライブラリ曲リスト（イベント委譲）
+            document.getElementById('song-list').addEventListener('click', (e) => {
+                handleAlbumOrSongListClick(e, state.expandedAlbums, renderSongList, true);
+            });
+
+            // プレイリストタブのアルバムプレイリスト（イベント委譲）
+            document.getElementById('album-playlist-list').addEventListener('click', (e) => {
+                handleAlbumOrSongListClick(e, state.expandedPlAlbums, renderAlbumPlaylistsSection, false);
             });
 
             // プレイリスト一覧・詳細（イベント委譲）
