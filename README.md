@@ -58,8 +58,11 @@
             box-sizing: border-box;
         }
         html, body {
-            max-width: 100vw;
+            width: 100%;
+            max-width: 100%;
             overflow-x: hidden;
+            margin: 0;
+            padding: 0;
             -webkit-tap-highlight-color: transparent;
             overscroll-behavior-y: none;
             user-select: none;
@@ -122,7 +125,10 @@
         }
     </style>
 </head>
-<body class="bg-surface-950 text-slate-100 h-[100dvh] w-full max-w-[420px] mx-auto border-x border-slate-900 flex flex-col overflow-hidden antialiased relative shadow-2xl">
+<body class="bg-surface-950 text-slate-100 h-[100dvh] antialiased overflow-hidden">
+
+    <!-- アプリルートコンテナ（スマホ幅で厳密に中央配置） -->
+    <div id="app-shell" class="w-full max-w-[430px] mx-auto h-full bg-surface-950 border-x border-slate-900 flex flex-col overflow-hidden relative shadow-2xl">
 
     <!-- ==========================================
          ヘッダー領域
@@ -134,9 +140,9 @@
             </div>
             <div class="min-w-0">
                 <h1 class="font-bold text-sm tracking-tight leading-tight truncate">SoundPocket</h1>
-                <div class="flex items-center gap-1 text-[10px] text-slate-400 truncate">
-                    <span id="network-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
-                    <span id="network-status" class="truncate">オフライン再生対応</span>
+                <div class="flex items-center gap-1 text-[10px] text-slate-400">
+                    <span id="network-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                    <span id="network-status" class="truncate">オフライン再生準備OK</span>
                 </div>
             </div>
         </div>
@@ -324,7 +330,7 @@
     <!-- ==========================================
          ミニプレイヤー（ボトムナビゲーション直上）
          ========================================== -->
-    <div id="mini-player" class="hidden fixed left-1/2 -translate-x-1/2 w-[calc(100%-16px)] max-w-[404px] bottom-[62px] mb-safe-bottom bg-slate-800/95 backdrop-blur-xl border border-slate-700/80 rounded-2xl p-2 shadow-2xl z-30 flex items-center justify-between gap-2 transition-all">
+    <div id="mini-player" class="hidden fixed left-0 right-0 mx-auto w-[calc(100%-16px)] max-w-[414px] bottom-[62px] mb-safe-bottom bg-slate-800/95 backdrop-blur-xl border border-slate-700/80 rounded-2xl p-2 shadow-2xl z-30 flex items-center justify-between gap-2 transition-all">
         <!-- プログレスバー（上部細いライン） -->
         <div class="absolute top-0 left-3 right-3 h-[2px] bg-slate-700 rounded-full overflow-hidden">
             <div id="mini-progress-bar" class="h-full bg-sky-400 w-0 transition-all duration-150"></div>
@@ -333,9 +339,9 @@
         <!-- ジャケット＆曲情報（タップでフルスクリーン展開） -->
         <div onclick="openFullPlayer()" class="flex items-center gap-2 flex-1 min-w-0 cursor-pointer py-0.5 pl-0.5">
             <img id="mini-cover" src="https://placehold.co/100x100/1e293b/38bdf8?text=♪" alt="Cover" class="w-10 h-10 rounded-xl object-cover bg-slate-900 shrink-0 shadow">
-            <div class="min-w-0 flex-1">
-                <div id="mini-title" class="text-xs font-bold text-white truncate">曲を選択してください</div>
-                <div id="mini-artist" class="text-[11px] text-slate-400 truncate">アーティスト不明</div>
+            <div class="min-w-0 flex-1 overflow-hidden">
+                <div id="mini-title" class="text-xs font-bold text-white whitespace-normal break-words line-clamp-2 leading-tight">曲を選択してください</div>
+                <div id="mini-artist" class="text-[11px] text-slate-400 truncate mt-0.5">アーティスト不明</div>
             </div>
         </div>
 
@@ -353,7 +359,7 @@
     <!-- ==========================================
          ボトムナビゲーションバー
          ========================================== -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[420px] bg-surface-900/95 backdrop-blur-md border-t border-slate-800 pb-safe-bottom z-30">
+    <nav class="fixed bottom-0 left-0 right-0 mx-auto w-full max-w-[430px] bg-surface-900/95 backdrop-blur-md border-t border-slate-800 pb-safe-bottom z-30">
         <div class="flex items-center justify-around h-14">
             <button onclick="switchTab('library')" id="nav-library" class="flex-1 h-full flex flex-col items-center justify-center gap-0.5 text-sky-400 transition">
                 <i data-lucide="disc" class="w-5 h-5"></i>
@@ -373,7 +379,7 @@
     <!-- ==========================================
          フルスクリーン再生画面（スライドアップシート）
          ========================================== -->
-    <div id="full-player" class="player-sheet closed fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[420px] bg-gradient-to-b from-slate-900 via-surface-950 to-black z-50 flex flex-col justify-between px-4 pt-safe-top pb-safe-bottom overflow-hidden">
+    <div id="full-player" class="player-sheet closed fixed inset-y-0 left-0 right-0 mx-auto w-full max-w-[430px] bg-gradient-to-b from-slate-900 via-surface-950 to-black z-50 flex flex-col justify-between px-4 pt-safe-top pb-safe-bottom overflow-hidden">
         <!-- トップバー -->
         <div class="flex items-center justify-between py-3 gap-2">
             <button onclick="closeFullPlayer()" class="p-2 -ml-1 rounded-full text-slate-300 hover:bg-slate-800 active:scale-90 transition shrink-0">
@@ -398,18 +404,20 @@
         <!-- 曲タイトル・アーティスト・シークバー・操作パネル -->
         <div class="space-y-4 pb-5">
             <!-- タイトル & アーティスト -->
-            <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0 flex-1">
-                    <h2 id="full-title" class="text-lg font-bold text-white truncate">曲名</h2>
-                    <p id="full-artist" class="text-xs text-slate-400 truncate mt-0.5">アーティスト名</p>
+            <div class="flex flex-col items-center gap-1.5 text-center px-2">
+                <div class="w-full min-w-0">
+                    <h2 id="full-title" class="text-base sm:text-lg font-bold text-white whitespace-normal break-words leading-snug">曲名</h2>
+                    <div class="flex items-center justify-center gap-1.5 mt-1">
+                        <p id="full-artist" class="text-xs text-slate-400 truncate max-w-[260px]">アーティスト名</p>
+                        <span id="full-format-badge" class="px-1.5 py-0.5 rounded-md bg-slate-800 text-[10px] font-bold text-slate-300 uppercase shrink-0">M4A</span>
+                    </div>
                 </div>
-                <span id="full-format-badge" class="px-2 py-1 rounded-lg bg-slate-800 text-[10px] font-bold text-slate-300 uppercase shrink-0">M4A</span>
             </div>
 
             <!-- シークバー -->
             <div class="space-y-1">
                 <input type="range" id="seek-bar" min="0" max="100" value="0" step="0.1" class="w-full">
-                <div class="flex justify-between text-[11px] font-medium text-slate-400 tabular-nums">
+                <div class="flex justify-between text-[11px] text-slate-400 font-medium tabular-nums">
                     <span id="current-time">0:00</span>
                     <span id="total-duration">0:00</span>
                 </div>
@@ -454,11 +462,13 @@
         </div>
     </div>
 
+    </div><!-- /#app-shell -->
+
     <!-- ==========================================
          モーダル1: 音楽ファイルのインポート（ファイル / フォルダ選択）
          ========================================== -->
     <div id="modal-import" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-3">
-        <div class="bg-slate-900 border border-slate-800 w-full max-w-[390px] rounded-3xl p-4 space-y-3.5 animate-fade-in">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-[400px] rounded-3xl p-4 space-y-3.5 animate-fade-in">
             <div class="flex items-center justify-between">
                 <h3 class="font-bold text-sm flex items-center gap-2">
                     <i data-lucide="folder-plus" class="w-5 h-5 text-sky-400"></i>
@@ -516,7 +526,7 @@
          モーダル2: PCのiTunesからスマホへ簡単転送ガイド
          ========================================== -->
     <div id="modal-guide" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-3">
-        <div class="bg-slate-900 border border-slate-800 w-full max-w-[390px] rounded-3xl p-4 max-h-[85dvh] flex flex-col">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-[400px] rounded-3xl p-4 max-h-[85dvh] flex flex-col">
             <div class="flex items-center justify-between pb-2.5 border-b border-slate-800 shrink-0 gap-2">
                 <h3 class="font-bold text-sm flex items-center gap-1.5 min-w-0">
                     <i data-lucide="laptop" class="w-4 h-4 text-sky-400 shrink-0"></i>
@@ -608,11 +618,11 @@
         <div class="bg-slate-900 border border-slate-800 w-full max-w-[360px] rounded-3xl p-4 space-y-3">
             <div class="flex items-center justify-between">
                 <h3 class="font-bold text-sm">プレイリストに追加</h3>
-                <button onclick="closeModal('modal-add-to-playlist')" class="p-1.5 rounded-full bg-slate-800 text-slate-400">
+                <button onclick="closeModal('modal-add-to-playlist')" class="p-1.5 rounded-full bg-slate-800 text-slate-400 shrink-0">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <p id="target-song-label" class="text-xs text-sky-400 truncate"></p>
+            <p id="target-song-label" class="text-xs text-sky-400 whitespace-normal break-words leading-snug"></p>
             <div id="select-playlist-list" class="max-h-56 overflow-y-auto space-y-1.5 py-1"></div>
             <button onclick="closeModal('modal-add-to-playlist'); openModal('modal-create-playlist');" class="w-full py-2.5 rounded-xl bg-slate-800 text-sky-400 text-xs font-bold flex items-center justify-center gap-1.5">
                 <i data-lucide="plus" class="w-4 h-4"></i>
@@ -630,9 +640,9 @@
                 <i data-lucide="trash-2" class="w-5 h-5 shrink-0"></i>
                 <h3 class="font-bold text-sm">この曲をライブラリから削除しますか？</h3>
             </div>
-            <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
-                <p id="delete-song-title-preview" class="text-xs font-bold text-slate-100 truncate">曲名</p>
-                <p id="delete-song-artist-preview" class="text-[11px] text-slate-400 truncate mt-0.5">アーティスト</p>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 min-w-0">
+                <p id="delete-song-title-preview" class="text-xs font-bold text-slate-100 whitespace-normal break-words leading-snug">曲名</p>
+                <p id="delete-song-artist-preview" class="text-[11px] text-slate-400 truncate mt-1">アーティスト</p>
             </div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
                 アプリ内の保存データとプレイリストから削除されます。（※スマホ本体の元ファイルは消えません）
@@ -666,7 +676,7 @@
     <!-- ==========================================
          トースト通知（alert()の代替）
          ========================================== -->
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 bg-slate-800/95 border border-slate-700 text-white px-3.5 py-2 rounded-2xl shadow-2xl text-xs font-medium flex items-center gap-2 z-[60] opacity-0 pointer-events-none transition-opacity duration-300 max-w-[380px]">
+    <div id="toast" class="fixed top-16 left-0 right-0 mx-auto w-fit max-w-[calc(100%-24px)] bg-slate-800/95 border border-slate-700 text-white px-3.5 py-2 rounded-2xl shadow-2xl text-xs font-medium flex items-center gap-2 z-[60] opacity-0 pointer-events-none transition-opacity duration-300">
         <i id="toast-icon" data-lucide="check-circle" class="w-4 h-4 text-sky-400 shrink-0"></i>
         <span id="toast-message" class="truncate">メッセージ</span>
     </div>
@@ -1289,7 +1299,7 @@
                                 ` : ''}
                             </div>
                             <div class="min-w-0 flex-1">
-                                <div class="text-xs font-bold ${isCurrent ? 'text-sky-400' : 'text-slate-100'} truncate">${escapeHtml(song.title)}</div>
+                                <div class="text-xs font-bold ${isCurrent ? 'text-sky-400' : 'text-slate-100'} whitespace-normal break-words line-clamp-2 leading-snug">${escapeHtml(song.title)}</div>
                                 <div class="text-[11px] text-slate-400 truncate mt-0.5 flex items-center gap-1">
                                     <span class="truncate">${escapeHtml(song.artist)}</span>
                                     <span class="text-slate-600 shrink-0">•</span>
@@ -1454,8 +1464,8 @@
                         <div onclick='playSongById("${song.id}", ${JSON.stringify(plQueueIds)})' class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
                             <img src="${song.cover || DEFAULT_COVER}" class="w-10 h-10 rounded-xl object-cover bg-slate-800 shrink-0">
                             <div class="min-w-0 flex-1">
-                                <div class="text-xs font-bold ${isCurrent ? 'text-sky-400' : 'text-slate-100'} truncate">${escapeHtml(song.title)}</div>
-                                <div class="text-[11px] text-slate-400 truncate">${escapeHtml(song.artist)}</div>
+                                <div class="text-xs font-bold ${isCurrent ? 'text-sky-400' : 'text-slate-100'} whitespace-normal break-words line-clamp-2 leading-snug">${escapeHtml(song.title)}</div>
+                                <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(song.artist)}</div>
                             </div>
                         </div>
                         <button onclick="removeSongFromPlaylist('${pl.id}', '${song.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-slate-800 shrink-0" title="プレイリストから外す">
